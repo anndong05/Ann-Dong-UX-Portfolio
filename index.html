@@ -41,7 +41,14 @@
 			#footer .icons a { color: #ffffff !important; opacity: 0.9; }
 			#footer .icons a:hover { color: var(--yellow) !important; opacity: 1; }
 			#footer .copyright li a { border-bottom-color: rgba(255,255,255,0.6); }
-			#header .image.avatar { box-shadow: 0 0 0 5px var(--yellow); }
+			#header .image.avatar { box-shadow: 0 0 0 6px var(--yellow); }
+
+			/* Larger profile photo (change 13em to make it bigger or smaller) */
+			#header .image.avatar { width: min(13em, 100%); }
+			#header .image.avatar img { aspect-ratio: 1 / 1; height: auto; object-fit: cover; }
+			@media screen and (max-width: 736px) {
+				#header .image.avatar { width: min(11em, 70%); }
+			}
 
 			/* Text */
 			#main, #main p, #main li, #main .labeled-icons { color: var(--text); }
@@ -98,9 +105,7 @@
 			<header id="header">
 				<div class="inner">
 					<a href="#" class="image avatar"><img src="images/avatar.jpg" alt="Headshot of Ann Dong" /></a>
-					<h1><strong>I'm Ann Dong</strong>, a design student at the University of Pittsburgh<br />
-					majoring in Architecture (B.S),<br />
-					minoring in Information Science.</h1>
+					<h1><strong>Hi, I'm Ann Dong</strong>, a design student majoring in Architecture (B.S.) and minoring in Information Science.</h1>
 				</div>
 			</header>
 
@@ -110,10 +115,9 @@
 				<!-- One -->
 					<section id="one">
 						<header class="major">
-							<h2>Studying architecture gave me skills<br />
-							that carry over to UX.</h2>
+							<h2>About Me</h2>
 						</header>
-						<p>I am an architecture student at the University of Pittsburgh with a minor in Information Science. My design practice is grounded in human-centered thinking: I research how people interact with spaces and products, then develop solutions that address their needs.</p>
+						<p>I'm a designer and lifelong learner with a passion for turning ideas into reality. Design is what I'm most curious about, and I love creating thoughtful, human-centered experiences for people, in physical spaces and on screen. I'm always looking for the next thing to learn.</p>
 					</section>
 
 				<!-- Skills -->
@@ -187,8 +191,7 @@
 
 				<!-- Three -->
 					<section id="three">
-						<h2>Get in touch</h2>
-						<p>Email is the best way to reach me.</p>
+						<h2>Let's make something great</h2>
 						<div class="row">
 							<div class="col-6 col-12-small">
 								<ul class="labeled-icons">
