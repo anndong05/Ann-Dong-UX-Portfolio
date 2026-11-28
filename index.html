@@ -12,6 +12,85 @@
 		<meta name="description" content="UX/UI design portfolio of Ann Dong: case studies on a woodworking table, an artist studio, and a makerspace status app." />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="stylesheet" href="assets/css/custom.css" />
+
+		<style>
+			/* ===== Color palette (change a color here and it updates everywhere) ===== */
+			:root {
+				--red: #E73F1E;
+				--red-dark: #D63A1A;
+				--red-darker: #B52F13;
+				--orange: #FB6C00;
+				--gold: #F9B637;
+				--cream: #FFDD9C;
+				--ink: #2B1C16;
+				--text: #4A3A33;
+				--muted: #7A5F50;
+			}
+
+			::selection { background: var(--cream); color: var(--ink); }
+
+			/* Sidebar (and header/footer on phones) */
+			#header, #footer {
+				background-color: var(--red) !important;
+				background-image: none !important;
+			}
+			#header, #header .inner, #header h1, #header h1 strong,
+			#footer, #footer .copyright, #footer .copyright li, #footer .copyright li a {
+				color: #ffffff !important;
+			}
+			#header h1 strong { font-weight: 700; }
+			#footer .icons a { color: #ffffff !important; opacity: 0.9; }
+			#footer .icons a:hover { color: var(--cream) !important; opacity: 1; }
+			#footer .copyright li a { border-bottom-color: rgba(255,255,255,0.6); }
+			#header .image.avatar { box-shadow: 0 0 0 5px var(--cream); }
+
+			/* Text */
+			#main, #main p, #main li, #main .labeled-icons { color: var(--text); }
+			#main h1, #main h2, #main h3 { color: var(--ink); }
+			#main a { color: var(--ink); }
+			#main a:hover { color: var(--red) !important; }
+			.note, .project .meta { color: var(--muted); }
+
+			/* Section headings get a gold underline bar */
+			#two > h2, #skills > h2, #three > h2 {
+				display: inline-block;
+				padding-bottom: 0.2em;
+				border-bottom: 4px solid var(--gold);
+			}
+			#one > header.major h2 { border-left: 6px solid var(--orange); padding-left: 0.6em; }
+
+			/* Dividers and lists */
+			#main > section { border-top-color: var(--cream); }
+			#skills ul.alt li { border-top-color: var(--cream); }
+			#skills ul.alt li:first-child { border-top: 0; }
+
+			/* Buttons */
+			#main .button {
+				box-shadow: inset 0 0 0 2px var(--orange);
+				border-color: transparent;
+				color: var(--ink) !important;
+			}
+			#main .button:hover {
+				background-color: var(--cream);
+				box-shadow: inset 0 0 0 2px var(--red);
+				color: var(--ink) !important;
+			}
+			#main .button.primary {
+				background-color: var(--red-dark);
+				box-shadow: none;
+				border-color: var(--red-dark);
+				color: #ffffff !important;
+			}
+			#main .button.primary:hover {
+				background-color: var(--red-darker);
+				border-color: var(--red-darker);
+				color: #ffffff !important;
+			}
+
+			/* Project images and contact icons */
+			.project .image.fit { background: var(--cream); }
+			#three .labeled-icons h3:before { color: var(--orange); }
+		</style>
 	</head>
 	<body class="is-preload">
 
