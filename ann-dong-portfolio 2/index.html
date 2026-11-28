@@ -1,0 +1,323 @@
+<!DOCTYPE HTML>
+<!--
+	Strata by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Ann Dong | UX/UI Design Portfolio</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="UX/UI design portfolio of Ann Dong: case studies on a woodworking table, an artist studio, and a makerspace status app." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/custom.css" />
+
+		<style>
+			/* ===== Color palette (change a color here and it updates everywhere) ===== */
+			:root {
+				--purple: #A977FC;
+				--yellow: #FCF777;
+				--lavender: #9C88BD;
+				--olive: #A7A687;
+				--slate: #70687D;
+				--slate-dark: #5A5369;
+				--ink: #2A2533;
+				--text: #4A4456;
+				--font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			}
+
+			/* Helvetica everywhere (icons keep their own icon font) */
+			body, input, select, textarea, button,
+			h1, h2, h3, h4, h5, h6, p, li, a, span, .button {
+				font-family: var(--font) !important;
+			}
+
+			::selection { background: var(--yellow); color: var(--ink); }
+
+			/* Sidebar (and header/footer on phones) */
+			#header, #footer {
+				background-color: var(--slate) !important;
+				background-image: none !important;
+			}
+			#header, #header .inner, #header h1, #header h1 strong,
+			#footer, #footer .copyright, #footer .copyright li, #footer .copyright li a {
+				color: #ffffff !important;
+			}
+			#header h1 strong { font-weight: 700; }
+			#footer .icons a { color: #ffffff !important; opacity: 0.9; }
+			#footer .icons a:hover { color: var(--yellow) !important; opacity: 1; }
+			#footer .copyright li a { border-bottom-color: rgba(255,255,255,0.6); }
+			#header .image.avatar { box-shadow: 0 0 0 6px var(--yellow); }
+
+			/* Larger profile photo (change 13em to make it bigger or smaller) */
+			#header .image.avatar { width: min(13em, 100%); }
+			#header .image.avatar img { aspect-ratio: 1 / 1; height: auto; object-fit: cover; }
+			@media screen and (max-width: 736px) {
+				#header .image.avatar { width: min(11em, 70%); }
+			}
+
+			/* Text */
+			#main, #main p, #main li, #main .labeled-icons { color: var(--text); }
+			#main h1, #main h2, #main h3 { color: var(--ink); }
+			#main a { color: var(--ink); }
+			#main a:hover { background-color: var(--yellow); color: var(--ink) !important; }
+			#main a.image, #main a.image:hover { background-color: transparent; }
+			.note, .project .meta { color: var(--slate); }
+
+			/* Section headings get a purple underline bar */
+			#two > h2, #skills > h2, #three > h2 {
+				display: inline-block;
+				padding-bottom: 0.2em;
+				border-bottom: 4px solid var(--purple);
+			}
+			#one > header.major h2 { border-left: 6px solid var(--purple); padding-left: 0.6em; }
+
+			/* Dividers and lists */
+			#main > section { border-top-color: rgba(156, 136, 189, 0.45); }
+			#skills ul.alt li { border-top-color: rgba(156, 136, 189, 0.45); }
+			#skills ul.alt li:first-child { border-top: 0; }
+
+			/* Buttons */
+			#main .button {
+				box-shadow: inset 0 0 0 2px var(--purple);
+				border-color: transparent;
+				color: var(--ink) !important;
+			}
+			#main .button:hover {
+				background-color: var(--yellow);
+				box-shadow: inset 0 0 0 2px var(--purple);
+				color: var(--ink) !important;
+			}
+			#main .button.primary {
+				background-color: var(--slate);
+				box-shadow: none;
+				border-color: var(--slate);
+				color: #ffffff !important;
+			}
+			#main .button.primary:hover {
+				background-color: var(--slate-dark);
+				border-color: var(--slate-dark);
+				color: #ffffff !important;
+			}
+
+			/* Project images and contact icons */
+			.project .image.fit { background: rgba(167, 166, 135, 0.2); }
+			#three .labeled-icons h3:before { color: var(--purple); }
+
+			/* ===== Hover effects on case studies ===== */
+			.project a.image { position: relative; overflow: hidden; display: block; }
+			.project a.image img { transition: transform 0.5s ease; }
+
+			/* First-page preview that fades in on hover */
+			.project a.image img.preview {
+				position: absolute;
+				top: 0; left: 0;
+				width: 100%; height: 100%;
+				object-fit: cover;
+				object-position: top;
+				opacity: 0;
+				transition: opacity 0.45s ease, transform 0.5s ease;
+			}
+
+			/* Label that slides up over the image */
+			.project a.image::after {
+				content: "Read the case study \2192";
+				position: absolute;
+				left: 0; right: 0; bottom: 0;
+				padding: 0.9em 1em;
+				background: rgba(112, 104, 125, 0.94);
+				color: #ffffff;
+				font-size: 0.8em;
+				font-weight: 600;
+				transform: translateY(100%);
+				transition: transform 0.3s ease;
+			}
+			.project h3 { transition: color 0.2s ease; }
+			.project { transition: transform 0.3s ease; }
+
+			/* Gentle pulse on the "Try the prototype" button */
+			@keyframes pulse-ring {
+				0%   { box-shadow: inset 0 0 0 2px var(--purple), 0 0 0 0 rgba(169, 119, 252, 0.55); }
+				70%  { box-shadow: inset 0 0 0 2px var(--purple), 0 0 0 12px rgba(169, 119, 252, 0); }
+				100% { box-shadow: inset 0 0 0 2px var(--purple), 0 0 0 0 rgba(169, 119, 252, 0); }
+			}
+			#main .button.pulse { animation: pulse-ring 2.8s ease-out infinite; }
+			#main .button.pulse:hover { animation: none; }
+
+			/* Skills highlight in yellow */
+			#skills ul.alt li { transition: background-color 0.2s ease, padding-left 0.2s ease; }
+
+			@media (hover: hover) {
+				.project:hover { transform: translateY(-4px); }
+				.project:hover a.image img,
+				.project a.image:focus-visible img { transform: scale(1.06); }
+				.project:hover a.image img.preview,
+				.project a.image:focus-visible img.preview { opacity: 1; }
+				.project:hover a.image::after,
+				.project a.image:focus-visible::after { transform: translateY(0); }
+				#main .project:hover h3 { color: var(--purple); }
+				#skills ul.alt li:hover { background-color: var(--yellow); color: var(--ink); padding-left: 0.75em; }
+			}
+
+			/* Touch screens have no hover, so the label is always visible */
+			@media (hover: none) {
+				.project a.image::after { transform: translateY(0); }
+			}
+
+			/* Respect people who turn off motion */
+			@media (prefers-reduced-motion: reduce) {
+				.project, .project a.image img, .project a.image::after, #skills ul.alt li { transition: none; }
+				#main .button.pulse { animation: none; }
+				.project:hover { transform: none; }
+				.project:hover a.image img { transform: none; }
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header -->
+			<header id="header">
+				<div class="inner">
+					<a href="#" class="image avatar"><img src="images/avatar.jpg" alt="Headshot of Ann Dong" /></a>
+					<h1><strong>University of Pittsburgh</strong><br />
+					Major: Architecture (B.S.)<br />
+					Minor: Information Science</h1>
+				</div>
+			</header>
+
+		<!-- Main -->
+			<div id="main">
+
+				<!-- One -->
+					<section id="one">
+						<header class="major">
+							<h2>About Me</h2>
+						</header>
+						<p>I'm a designer and lifelong learner with a passion for turning ideas into reality. Design is what I'm most curious about, and I love creating thoughtful, human-centered experiences for people, in physical spaces and on screen. I'm always looking for the next thing to learn.</p>
+					</section>
+
+				<!-- Skills -->
+					<section id="skills">
+						<h2>Skills</h2>
+						<div class="row">
+							<div class="col-6 col-12-small">
+								<ul class="alt">
+									<li>Figma</li>
+									<li>Rhino3D</li>
+									<li>Adobe Illustrator</li>
+								</ul>
+							</div>
+							<div class="col-6 col-12-small">
+								<ul class="alt">
+									<li>Adobe Photoshop</li>
+									<li>Adobe InDesign</li>
+								</ul>
+							</div>
+						</div>
+					</section>
+
+				<!-- Two -->
+					<section id="two">
+						<h2>Work</h2>
+
+						<article class="row gtr-uniform project">
+							<div class="col-6 col-12-small">
+								<a href="docs/Laser_Cutter_App_Case_Study.pdf" class="image fit" target="_blank" rel="noopener"><img src="images/app-cover.jpg" alt="Home screen of the Laser Cutter Status App showing three machines with their status" /><img class="preview" src="images/app-preview.jpg" alt="" /></a>
+							</div>
+							<div class="col-6 col-12-small">
+								<h3>Laser Cutter Status App</h3>
+								<p class="meta">UX concept project, Figma, 1 week</p>
+								<p>A status app that tells makerspace members which laser cutters are free before they walk over, with separate controls for mentors.</p>
+								<ul class="actions">
+									<li><a href="docs/Laser_Cutter_App_Case_Study.pdf" class="button primary" target="_blank" rel="noopener">Read the case study</a></li>
+									<li><a href="https://www.figma.com/proto/dbYcb5eaknVlt4hR0w610U/Makerspace-Laser-Cutter-App?node-id=56-3637&amp;p=f&amp;t=1ldBVlDxCZb6VxNF-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=1%3A4" class="button pulse" target="_blank" rel="noopener">Try the prototype</a></li>
+								</ul>
+							</div>
+						</article>
+
+						<article class="row gtr-uniform project">
+							<div class="col-6 col-12-small">
+								<a href="docs/Woodworker_Table_Case_Study.pdf" class="image fit" target="_blank" rel="noopener"><img src="images/table-cover.jpg" alt="Exploded drawing of an L-shaped woodworking table with pegboard, partitions, and a pull-out bench" /><img class="preview" src="images/table-preview.jpg" alt="" /></a>
+							</div>
+							<div class="col-6 col-12-small">
+								<h3>The Woodworker's Table</h3>
+								<p class="meta">Design studio, 2 weeks</p>
+								<p>A workbench designed to accommodate multiple users, multiple functions, safety, and maximum storage and surface space.</p>
+								<ul class="actions">
+									<li><a href="docs/Woodworker_Table_Case_Study.pdf" class="button primary" target="_blank" rel="noopener">Read the case study</a></li>
+								</ul>
+							</div>
+						</article>
+
+						<article class="row gtr-uniform project">
+							<div class="col-6 col-12-small">
+								<a href="docs/Artist_Studio_Case_Study.pdf" class="image fit" target="_blank" rel="noopener"><img src="images/studio-cover.jpg" alt="Elevation of a four-level artist studio with a weathered orange facade" /><img class="preview" src="images/studio-preview.jpg" alt="" /></a>
+							</div>
+							<div class="col-6 col-12-small">
+								<h3>Artist Studio at Construction Junction</h3>
+								<p class="meta">Design studio, 6 weeks</p>
+								<p>A four-level studio addition in Point Breeze North, where each floor becomes more collaborative and artists and visitors share one building.</p>
+								<ul class="actions">
+									<li><a href="docs/Artist_Studio_Case_Study.pdf" class="button primary" target="_blank" rel="noopener">Read the case study</a></li>
+								</ul>
+							</div>
+						</article>
+					</section>
+
+				<!-- Three -->
+					<section id="three">
+						<h2>Let's create something great</h2>
+						<div class="row">
+							<div class="col-6 col-12-small">
+								<ul class="labeled-icons">
+									<li>
+										<h3 class="icon solid fa-envelope"><span class="label">Email</span></h3>
+										<a href="mailto:ann.dng2005@gmail.com">ann.dng2005@gmail.com</a>
+									</li>
+									<li>
+										<h3 class="icon solid fa-mobile-alt"><span class="label">Phone</span></h3>
+										<a href="tel:+13476978754">(347) 697-8754</a>
+									</li>
+								</ul>
+							</div>
+							<div class="col-6 col-12-small">
+								<ul class="labeled-icons">
+									<li>
+										<h3 class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></h3>
+										<a href="https://www.linkedin.com/in/ann-dong-366214375/" target="_blank" rel="noopener">ann-dong</a>
+									</li>
+									<li>
+										<h3 class="icon brands fa-instagram"><span class="label">Instagram</span></h3>
+										<a href="https://www.instagram.com/dong.dxf/" target="_blank" rel="noopener">@dong.dxf</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</section>
+
+			</div>
+
+		<!-- Footer -->
+			<footer id="footer">
+				<div class="inner">
+					<ul class="icons">
+						<li><a href="https://www.linkedin.com/in/ann-dong-366214375/" class="icon brands fa-linkedin-in" target="_blank" rel="noopener"><span class="label">LinkedIn</span></a></li>
+						<li><a href="https://www.instagram.com/dong.dxf/" class="icon brands fa-instagram" target="_blank" rel="noopener"><span class="label">Instagram</span></a></li>
+						<li><a href="mailto:ann.dng2005@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					</ul>
+					<ul class="copyright">
+						<li>&copy; Ann Dong</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
+			</footer>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
